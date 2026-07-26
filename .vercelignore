@@ -1,0 +1,8 @@
+.git
+.github
+.next
+.tmp
+node_modules
+tests
+.env*
+*.log

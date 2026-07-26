@@ -1,0 +1,480 @@
+.game {
+  --game-ink: #29233e;
+  --game-muted: #77718d;
+  --game-sky: #dbeeff;
+  --game-violet: #6e61f2;
+  background:
+    radial-gradient(circle at 10% 16%, rgba(255, 255, 255, 0.92) 0 6%, transparent 23%),
+    radial-gradient(circle at 88% 10%, rgba(194, 173, 255, 0.48), transparent 30%),
+    radial-gradient(circle at 6% 94%, rgba(124, 225, 205, 0.43), transparent 31%),
+    linear-gradient(145deg, #f9f5ff 0%, var(--game-sky) 54%, #e3fbf5 100%);
+  color: var(--game-ink);
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+  height: 100%;
+  isolation: isolate;
+  outline: none;
+  overflow: clip;
+  padding: clamp(18px, 3vw, 28px);
+  position: relative;
+  user-select: none;
+}
+
+.game::before,
+.game::after {
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  border-radius: 999px;
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+.game::before {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.44), rgba(143, 120, 255, 0.12));
+  height: 150px;
+  right: -44px;
+  top: 72px;
+  transform: rotate(-16deg);
+  width: 150px;
+}
+
+.game::after {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.5), rgba(74, 203, 182, 0.12));
+  bottom: -66px;
+  height: 170px;
+  left: -48px;
+  transform: rotate(22deg);
+  width: 170px;
+}
+
+.game:focus-visible {
+  box-shadow: inset 0 0 0 2px rgba(110, 97, 242, 0.42);
+}
+
+.header {
+  align-items: center;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  margin: 0 auto 18px;
+  max-width: 488px;
+  width: 100%;
+}
+
+.titleLockup {
+  display: flex;
+  flex-direction: column;
+}
+
+.titleLockup > span {
+  color: #746c8a;
+  font-size: 9px;
+  font-weight: 760;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+
+.titleLockup h2 {
+  background: linear-gradient(105deg, #2e2845 0%, #6356da 78%);
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(28px, 4.6vw, 38px);
+  font-weight: 820;
+  letter-spacing: -0.065em;
+  line-height: 0.94;
+  margin: 0;
+}
+
+.headerActions {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+
+.scoreboard {
+  align-items: stretch;
+  backdrop-filter: blur(22px) saturate(150%);
+  background: rgba(255, 255, 255, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 18px;
+  box-shadow:
+    0 12px 30px rgba(73, 62, 125, 0.1),
+    inset 0 1px rgba(255, 255, 255, 0.94);
+  display: flex;
+  min-height: 46px;
+  overflow: hidden;
+}
+
+.scoreboard span {
+  align-items: center;
+  color: var(--game-muted);
+  display: flex;
+  flex-direction: column;
+  font-size: 9px;
+  font-weight: 690;
+  justify-content: center;
+  letter-spacing: 0.02em;
+  min-width: 54px;
+  padding: 5px 9px;
+}
+
+.scoreboard span + span {
+  border-left: 1px solid rgba(81, 70, 122, 0.1);
+}
+
+.scoreboard strong {
+  color: var(--game-ink);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 760;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.pauseButton {
+  align-items: center;
+  backdrop-filter: blur(22px) saturate(150%);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  box-shadow:
+    0 12px 28px rgba(73, 62, 125, 0.11),
+    inset 0 1px rgba(255, 255, 255, 0.96);
+  color: var(--game-violet);
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  font-size: 13px;
+  height: 46px;
+  justify-content: center;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+  width: 46px;
+}
+
+.pauseButton:hover {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 15px 32px rgba(73, 62, 125, 0.14),
+    inset 0 1px #ffffff;
+  transform: translateY(-2px);
+}
+
+.pauseButton:active {
+  transform: scale(0.96);
+}
+
+.boardArea {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-height: 0;
+}
+
+.canvasWrap {
+  aspect-ratio: 1;
+  background:
+    radial-gradient(circle at 13% 13%, rgba(255, 255, 255, 0.5) 0 12%, transparent 12.3%),
+    radial-gradient(circle at 87% 15%, rgba(159, 133, 255, 0.12) 0 17%, transparent 17.3%),
+    radial-gradient(circle at 16% 84%, rgba(74, 210, 190, 0.14) 0 19%, transparent 19.3%),
+    radial-gradient(circle at 83% 80%, rgba(255, 172, 192, 0.12) 0 15%, transparent 15.3%),
+    radial-gradient(circle, rgba(104, 91, 160, 0.08) 1px, transparent 1.2px) 0 0 / 44px 44px,
+    linear-gradient(145deg, #f6f0ff, #e7edff 52%, #d9f7f3);
+  border: 7px solid rgba(255, 255, 255, 0.72);
+  border-radius: 42px;
+  box-shadow:
+    0 34px 76px rgba(74, 61, 132, 0.18),
+    0 12px 24px rgba(86, 73, 147, 0.1),
+    inset 0 1px rgba(255, 255, 255, 0.98),
+    0 0 0 1px rgba(87, 74, 143, 0.06);
+  box-sizing: border-box;
+  contain: layout paint size;
+  overflow: hidden;
+  position: relative;
+  touch-action: none;
+  width: min(100%, 468px, calc(100vh - 216px));
+}
+
+.canvas {
+  border-radius: 34px;
+  display: block;
+  height: 100%;
+  image-rendering: auto;
+  width: 100%;
+}
+
+.touchControls {
+  display: none;
+}
+
+.gameOverlay {
+  align-items: center;
+  backdrop-filter: blur(8px) saturate(112%);
+  background: rgba(226, 230, 255, 0.3);
+  border-radius: 34px;
+  box-sizing: border-box;
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  overflow: hidden;
+  padding: 18px;
+  position: absolute;
+  text-align: center;
+}
+
+.overlayCard {
+  align-items: center;
+  backdrop-filter: blur(30px) saturate(175%);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 30px;
+  box-shadow:
+    0 24px 60px rgba(71, 57, 137, 0.17),
+    inset 0 1px rgba(255, 255, 255, 0.98);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - 36px);
+  max-width: 100%;
+  overflow: hidden;
+  padding: clamp(18px, 6%, 26px) clamp(20px, 7%, 30px);
+  width: min(250px, 100%);
+}
+
+.resultScore {
+  align-items: center;
+  background: linear-gradient(145deg, #8f84ff, #6457e9);
+  border: 3px solid rgba(255, 255, 255, 0.72);
+  border-radius: 24px;
+  box-shadow:
+    0 12px 25px rgba(93, 80, 213, 0.28),
+    inset 0 2px rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  display: flex;
+  font-size: 24px;
+  font-weight: 790;
+  height: 58px;
+  justify-content: center;
+  margin: -4px 0 15px;
+  width: 58px;
+}
+
+.statusTitle {
+  color: var(--game-ink);
+  font-size: clamp(25px, 5vw, 34px);
+  font-weight: 790;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  margin: 0;
+}
+
+.statusDetail {
+  color: var(--game-muted);
+  font-size: 12px;
+  margin: 8px 0 0;
+}
+
+.gameOverlay button {
+  background: linear-gradient(145deg, #8b80ff, var(--game-violet));
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 17px;
+  box-shadow:
+    0 13px 28px rgba(90, 76, 220, 0.3),
+    inset 0 1px rgba(255, 255, 255, 0.34);
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 720;
+  margin-top: 20px;
+  min-width: 122px;
+  padding: 12px 20px;
+  transition: filter 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.gameOverlay button:hover {
+  box-shadow:
+    0 16px 32px rgba(90, 76, 220, 0.36),
+    inset 0 1px rgba(255, 255, 255, 0.4);
+  filter: brightness(1.04);
+  transform: translateY(-2px);
+}
+
+.gameOverlay button:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.gameOverlay button:focus-visible,
+.pauseButton:focus-visible {
+  outline: 3px solid rgba(110, 97, 242, 0.34);
+  outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  .game {
+    padding: 16px;
+  }
+
+  .header {
+    margin-bottom: 14px;
+  }
+
+  .titleLockup > span {
+    font-size: 8px;
+  }
+
+  .scoreboard span {
+    min-width: 48px;
+    padding-inline: 7px;
+  }
+
+  .canvasWrap {
+    border-width: 5px;
+    border-radius: 32px;
+  }
+
+  .canvas {
+    border-radius: 27px;
+  }
+
+  .gameOverlay {
+    border-radius: 27px;
+    padding: 14px;
+  }
+
+  .overlayCard {
+    max-height: calc(100% - 28px);
+  }
+}
+
+@media (hover: none) and (pointer: coarse), (max-width: 700px) {
+  .boardArea {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .canvasWrap {
+    width: min(100%, 468px, calc(100dvh - 340px));
+  }
+
+  .touchControls {
+    align-items: center;
+    backdrop-filter: blur(24px) saturate(165%);
+    background: rgba(255, 255, 255, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.86);
+    border-radius: 24px;
+    box-shadow:
+      0 14px 30px rgba(73, 62, 125, 0.13),
+      inset 0 1px rgba(255, 255, 255, 0.96);
+    display: grid;
+    flex: 0 0 auto;
+    gap: 7px;
+    grid-template-columns: repeat(4, 48px);
+    justify-content: center;
+    padding: 7px;
+  }
+
+  .touchControl {
+    align-items: center;
+    appearance: none;
+    background: rgba(255, 255, 255, 0.74);
+    border: 1px solid rgba(95, 81, 154, 0.09);
+    border-radius: 17px;
+    box-shadow:
+      0 6px 14px rgba(73, 62, 125, 0.09),
+      inset 0 1px rgba(255, 255, 255, 0.98);
+    color: var(--game-violet);
+    cursor: pointer;
+    display: grid;
+    height: 48px;
+    place-items: center;
+    touch-action: manipulation;
+    transition: background 120ms ease, box-shadow 120ms ease, transform 120ms ease;
+    width: 48px;
+  }
+
+  .touchControl:active {
+    background: rgba(231, 227, 255, 0.92);
+    box-shadow:
+      0 2px 6px rgba(73, 62, 125, 0.08),
+      inset 0 2px 5px rgba(103, 87, 188, 0.12);
+    transform: scale(0.91);
+  }
+
+  .touchControl:focus-visible {
+    outline: 3px solid rgba(110, 97, 242, 0.34);
+    outline-offset: 2px;
+  }
+
+  .controlChevron {
+    border-left: 2.5px solid currentColor;
+    border-top: 2.5px solid currentColor;
+    display: block;
+    height: 10px;
+    width: 10px;
+  }
+
+  .touchControlLeft .controlChevron {
+    transform: rotate(-45deg);
+  }
+
+  .touchControlUp .controlChevron {
+    transform: rotate(45deg);
+  }
+
+  .touchControlDown .controlChevron {
+    transform: rotate(-135deg);
+  }
+
+  .touchControlRight .controlChevron {
+    transform: rotate(135deg);
+  }
+}
+
+@media (max-width: 360px), (max-height: 640px) and (max-width: 700px) {
+  .game {
+    padding: 10px 12px;
+  }
+
+  .header {
+    margin-bottom: 8px;
+  }
+
+  .titleLockup > span {
+    display: none;
+  }
+
+  .canvasWrap {
+    width: min(100%, calc(100dvh - 312px));
+  }
+
+  .boardArea {
+    gap: 8px;
+  }
+
+  .touchControls {
+    border-radius: 21px;
+    gap: 5px;
+    grid-template-columns: repeat(4, 44px);
+    padding: 6px;
+  }
+
+  .touchControl {
+    border-radius: 15px;
+    height: 44px;
+    width: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game *,
+  .game *::before,
+  .game *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

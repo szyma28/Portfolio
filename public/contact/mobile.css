@@ -1,0 +1,56 @@
+@media (max-width: 560px) {
+  html,
+  body {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .contact-card-scene {
+    padding: 12px;
+  }
+
+  .contact-card {
+    aspect-ratio: 1.7;
+    max-width: 430px;
+    padding: 20px 17px 17px;
+    width: calc(100vw - 24px);
+  }
+
+  .contact-card-top {
+    font-size: clamp(0.56rem, 2.7vw, 0.72rem);
+    gap: 10px;
+  }
+
+  .contact-card-top a {
+    max-width: 47%;
+  }
+
+  .contact-card-name {
+    font-size: clamp(1.65rem, 8.2vw, 2.45rem);
+  }
+
+  .contact-card-role {
+    font-size: clamp(0.9rem, 4.3vw, 1.28rem);
+  }
+
+  .contact-card-footer {
+    font-size: clamp(0.56rem, 2.6vw, 0.72rem);
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 340px) {
+  .contact-title {
+    font-size: clamp(2.45rem, 13vw, 2.7rem);
+    width: calc(100% - 16px);
+  }
+
+  .contact-card-scene {
+    padding: 8px;
+  }
+
+  .contact-card {
+    padding: 17px 14px 14px;
+    width: calc(100vw - 16px);
+  }
+}
