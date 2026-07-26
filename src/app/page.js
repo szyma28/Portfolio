@@ -137,7 +137,7 @@ export default function Home() {
   };
 
   return (
-    <div className="desktop-compositor relative w-screen h-screen overflow-hidden bg-black select-none">
+    <div className="desktop-compositor bg-black select-none">
       {/* Background wallpaper layer */}
       <div className="wallpaper-container absolute inset-0 z-0">
         <div

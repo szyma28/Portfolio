@@ -211,7 +211,7 @@ export default function Dock({ settings, onOpenApp, onShowError }) {
                   left: -(shelfRect.left - PAD),
                   top: -(shelfRect.top - PAD),
                   width: '100vw',
-                  height: '100vh',
+                  height: '100dvh',
                 }}
               />
             </div>

@@ -40,13 +40,15 @@ body {
   -webkit-font-smoothing: antialiased;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
 }
 
 /* --- DESKTOP COMPOSITOR --- */
 .desktop-compositor {
   position: relative;
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
 }
 
@@ -123,7 +125,7 @@ body {
   border-radius: 12px;
   border: 1px solid transparent;
   transition: background-color 0.2s, border-color 0.2s;
-  position: relative;
+  position: absolute;
   pointer-events: auto;
 }
 
@@ -1019,6 +1021,131 @@ body {
   }
 }
 
+@media (min-width: 701px) and (max-width: 1366px) and (pointer: coarse) {
+  :root {
+    --dock-height: 76px;
+  }
+
+  .desktop-icon {
+    touch-action: manipulation;
+  }
+
+  .dock-container-wrapper {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(8px, env(safe-area-inset-bottom));
+    left: max(12px, env(safe-area-inset-left));
+    width: auto;
+    max-width: 780px;
+    height: 82px;
+    margin-inline: auto;
+    padding-bottom: 0;
+    transform: none;
+  }
+
+  .dock-shelf {
+    right: 0;
+    left: 0;
+    width: 100%;
+    height: 64px;
+    transform: none;
+  }
+
+  .dock-scroll {
+    width: 100%;
+    height: 82px;
+    overflow: hidden;
+    touch-action: manipulation;
+  }
+
+  .dock {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    gap: clamp(4px, 0.7vw, 8px);
+    padding: 0 10px 5px;
+  }
+
+  .dock-app {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 48px;
+    justify-content: center;
+  }
+
+  .dock-divider {
+    height: 38px;
+    margin-inline: 2px;
+  }
+
+  .dock-app:hover {
+    transform: none;
+  }
+
+  .dock-tooltip {
+    display: none;
+  }
+
+  .window-titlebar {
+    padding: 0 10px 0 4px;
+    cursor: default;
+  }
+
+  .window-controls {
+    gap: 0;
+  }
+
+  .window-btn {
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    touch-action: manipulation;
+  }
+
+  .window-btn::before {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    content: '';
+  }
+
+  .window-btn::after {
+    z-index: 1;
+    opacity: 1;
+  }
+
+  .btn-close::before {
+    background: var(--system-red);
+  }
+
+  .btn-minimize::before {
+    background: var(--system-yellow);
+  }
+
+  .btn-maximize::before {
+    background: var(--system-green);
+  }
+
+  .window-resize-handle {
+    display: none;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 900px) and (pointer: coarse) {
+  .desktop-icons-layer {
+    display: grid;
+    grid-template-columns: repeat(2, 140px);
+    place-content: center;
+    justify-items: center;
+    gap: clamp(20px, 4vh, 36px) 28px;
+    padding: 20px 24px 104px;
+  }
+
+  .desktop-icon {
+    position: relative;
+  }
+}
+
 @media (max-width: 700px) {
   :root {
     --dock-height: 80px;
@@ -1035,6 +1162,7 @@ body {
   }
 
   .desktop-icon {
+    position: relative;
     touch-action: manipulation;
   }
 

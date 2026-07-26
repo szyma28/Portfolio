@@ -90,3 +90,33 @@ test('uses the portrait focal point for mobile wallpaper and refraction layers',
   assert.doesNotMatch(windowSource, /className="refraction-wallpaper[^"]*bg-center/);
   assert.doesNotMatch(dock, /className="refraction-wallpaper[^"]*bg-center/);
 });
+
+test('keeps the dock, desktop icons and window controls usable on iPad', async () => {
+  const [page, windowSource, desktopGrid, dock, styles] = await Promise.all([
+    readFile(new URL('../src/app/page.js', import.meta.url), 'utf8'),
+    readFile(windowPath, 'utf8'),
+    readFile(desktopGridPath, 'utf8'),
+    readFile(dockPath, 'utf8'),
+    readFile(globalStylesPath, 'utf8'),
+  ]);
+
+  assert.doesNotMatch(page, /\bh-screen\b/);
+  assert.match(styles, /\.desktop-compositor\s*\{[\s\S]*?height:\s*100dvh/);
+  assert.match(styles, /\.desktop-icon\s*\{[\s\S]*?position:\s*absolute/);
+  assert.match(
+    styles,
+    /@media \(min-width:\s*701px\) and \(max-width:\s*1366px\) and \(pointer:\s*coarse\)[\s\S]*?\.dock-container-wrapper[\s\S]*?env\(safe-area-inset-bottom\)/,
+  );
+  assert.match(
+    styles,
+    /@media \(min-width:\s*701px\) and \(max-width:\s*900px\) and \(pointer:\s*coarse\)[\s\S]*?\.desktop-icons-layer[\s\S]*?grid-template-columns:\s*repeat\(2/,
+  );
+  assert.match(
+    styles,
+    /@media \(min-width:\s*701px\) and \(max-width:\s*900px\) and \(pointer:\s*coarse\)[\s\S]*?\.desktop-icon\s*\{[\s\S]*?position:\s*relative/,
+  );
+  assert.match(styles, /\.window-btn[\s\S]*?width:\s*44px[\s\S]*?height:\s*44px/);
+  assert.match(desktopGrid, /\(max-width: 900px\) and \(pointer: coarse\)/);
+  assert.match(dock, /height:\s*'100dvh'/);
+  assert.match(windowSource, /height:\s*'100dvh'/);
+});

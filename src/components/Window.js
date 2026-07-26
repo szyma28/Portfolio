@@ -316,7 +316,7 @@ export default function Window({
                   left: refractOffsetLeft,
                   top: refractOffsetTop,
                   width: '100vw',
-                  height: '100vh',
+                  height: '100dvh',
                 }}
               />
             </div>
